@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
@@ -9,7 +10,7 @@ app.use(bodyParser.json());
 
 // Connect to MongoDB - use MONGO_URI env var if provided, otherwise localhost
 // 
-const mongoUri = 'mongodb+srv://aquib_1:Aqib123456@aquib1.ewfeodc.mongodb.net/todolist';
+const mongoUri = process.env.MONGO_URI || 'mongodb://localhost:27017/todolist';
 mongoose.connect(mongoUri)
     .then(() => console.log(`MongoDB connected successfully to ${mongoUri}!`))
     .catch(err => console.error('MongoDB connection error:', err));
