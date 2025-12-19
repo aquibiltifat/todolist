@@ -9,11 +9,15 @@ app.use(cors());
 app.use(bodyParser.json());
 
 // MongoDB connection
-const mongoUri = process.env.MONGO_URI || 'mongodb://localhost:27017/todolist';
+const mongoUri = process.env.MONGO_URI;
 
 mongoose
     .connect(mongoUri)
-    .then(() => console.log('✅ MongoDB connected'))
+    .then(() => {
+        console.log('✅ MongoDB connected');
+        console.log('DB Host:', mongoose.connection.host);
+        console.log('DB Name:', mongoose.connection.name);
+    })
     .catch(err => console.error('❌ MongoDB error:', err));
 
 // Health check
